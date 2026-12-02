@@ -2,7 +2,7 @@
 # and swaps image versions one pod at a time (a rolling update).
 #
 # Before applying:
-#   1. Replace YOUR-GITHUB-USER below with your GitHub username in lowercase.
+#   1. Replace mirabdullahyaser below with your GitHub username in lowercase.
 #   2. Create the API key secret (never put the key in this file):
 #        kubectl create secret generic machine-guard-api-key --from-literal=API_KEY="$API_KEY"
 apiVersion: apps/v1
@@ -12,7 +12,7 @@ metadata:
   labels:
     app: machine-guard
 spec:
-  replicas: 1                      # the lab scales this to 3
+  replicas: 3                      # the lab scales this to 3
   selector:
     matchLabels:
       app: machine-guard           # "the pods I manage are the ones with this label"
@@ -28,7 +28,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: ghcr.io/YOUR-GITHUB-USER/machine-guard:v1
+          image: ghcr.io/mirabdullahyaser/machine-guard:v1
           imagePullPolicy: IfNotPresent   # use a local copy if there is one (kind load docker-image)
           ports:
             - containerPort: 8000
