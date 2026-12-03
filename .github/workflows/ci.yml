@@ -5,10 +5,10 @@ name: CI
 # CI is switched OFF until Day 4. Lab 1, step 6: on the three lines below, delete "# " (the hash
 # and the space after it) to switch it on. Deleting only the "#" breaks the indentation.
 on:
-  # push:
-  #   branches: [main]
-  # pull_request:
-  workflow_dispatch:        # the "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -40,8 +40,8 @@ jobs:
       - name: Unit tests
         run: pytest
 
-      # TODO (Lab 1, step 6): add a step named "Quality gate (recall on failures >= 0.75)"
-      # that runs the gate on models/model.joblib. Copy the shape of the "Unit tests" step.
+      - name: Quality gate (recall on failures >= 0.75)
+        run: python -m machine_guard.quality_gate --model-path models/model.joblib
 
       - name: Start the API in the background
         run: |

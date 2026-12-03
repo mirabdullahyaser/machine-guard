@@ -53,8 +53,7 @@ def evaluate(model, X: pd.DataFrame, y: pd.Series, threshold: float = DECISION_T
 
 def passes_gate(metrics: dict, gate: float = RECALL_GATE) -> bool:
     """True if the model may be promoted: recall on failures is at least the gate."""
-    # TODO (Lab 1, step 4): one line. Return True when metrics["recall"] is at least `gate`.
-    raise NotImplementedError("Write the gate decision in passes_gate()")
+    return metrics["recall"] >= gate
 
 
 def load_model(model_path: str | None = None, model_uri: str | None = None):

@@ -27,12 +27,9 @@ def build_schema(require_target: bool = False) -> pa.DataFrameSchema:
     }
     for name in NUMERIC_RAW:
         low, high = VALID_RANGES[name]
-        # TODO (Lab 1, step 2): add a rule for this column to `columns`. It must:
-        #   - hold numbers: float, with coerce=True (so 1551 and 1551.0 are both fine)
-        #   - be inside the valid range: pa.Check.in_range(low, high)
-        #   - have no gaps: nullable=False
-        # Use the "type" rule above as your model.
-        pass
+        columns[name] = pa.Column(
+            float, pa.Check.in_range(low, high), nullable=False, coerce=True,
+        )
     columns[TARGET] = pa.Column(
         int, pa.Check.isin([0, 1]), nullable=False, coerce=True, required=require_target,
     )

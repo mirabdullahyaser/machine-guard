@@ -23,15 +23,13 @@ def test_extra_columns_are_allowed(sample):
 
 
 def test_celsius_air_temperature_is_rejected(sample):
-    # TODO (Lab 1, step 3): turn the first 10 air temperatures into Celsius (subtract 273.15),
-    # then assert that ("air_temp_k", "in_range(250.0, 350.0)") is in failed_checks(sample).
-    pytest.skip("TODO: write this test")
+    sample.loc[:9, "air_temp_k"] = sample.loc[:9, "air_temp_k"] - 273.15
+    assert ("air_temp_k", "in_range(250.0, 350.0)") in failed_checks(sample)
 
 
 def test_missing_torque_is_rejected(sample):
-    # TODO (Lab 1, step 3): blank out one torque reading with np.nan,
-    # then assert that ("torque_nm", "not_nullable") is in failed_checks(sample).
-    pytest.skip("TODO: write this test")
+    sample.loc[3, "torque_nm"] = np.nan
+    assert ("torque_nm", "not_nullable") in failed_checks(sample)
 
 
 def test_unknown_product_type_is_rejected(sample):

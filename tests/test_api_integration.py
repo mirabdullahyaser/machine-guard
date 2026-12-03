@@ -62,8 +62,8 @@ def test_predict_without_key_is_refused(api, healthy_run):
 
 
 def test_predict_with_wrong_key_is_refused(api, healthy_run):
-    # TODO (Lab 1, step 5): send the request with a wrong key and assert the status code is 401.
-    pytest.skip("TODO: write this test")
+    r = api.post("/predict", json=healthy_run, headers={"X-API-Key": "wrong-" + API_KEY})
+    assert r.status_code == 401
 
 
 def test_celsius_input_is_rejected(api, healthy_run):
