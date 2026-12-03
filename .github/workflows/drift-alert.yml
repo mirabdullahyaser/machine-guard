@@ -5,8 +5,8 @@ name: Drift alert
 # The weekly schedule is switched OFF until Day 4. Lab 2, step 4: on the two lines below, delete "# "
 # (the hash and the space after it) to switch it on. Deleting only the "#" breaks the indentation.
 on:
-  # schedule:
-  #   - cron: "0 3 * * 1"      # Mondays 03:00 UTC = 08:00 PKT. Schedules run on the default branch only.
+  schedule:
+    - cron: "0 3 * * 1"
   workflow_dispatch:          # the "Run workflow" button, for the lab and for testing
     inputs:
       batch:
