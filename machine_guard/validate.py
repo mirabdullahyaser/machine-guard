@@ -23,15 +23,15 @@ from machine_guard.features import NUMERIC_RAW, TARGET, TYPE_VALUES, VALID_RANGE
 def build_schema(require_target: bool = False) -> pa.DataFrameSchema:
     """One Pandera column rule per model input, plus the label when we train on the data."""
     columns = {
-        "type": pa.Column(str, pa.Check.isin(TYPE_VALUES), nullable=False),
+        "type": pa.Column(str, pa.Check.isin(TYPE_VALUES), nullable=True),
     }
     for name in NUMERIC_RAW:
         low, high = VALID_RANGES[name]
         columns[name] = pa.Column(
-            float, pa.Check.in_range(low, high), nullable=False, coerce=True,
+            float, pa.Check.in_range(low, high), nullable=True, coerce=True,
         )
     columns[TARGET] = pa.Column(
-        int, pa.Check.isin([0, 1]), nullable=False, coerce=True, required=require_target,
+        int, pa.Check.isin([0, 1]), nullable=True, coerce=True, required=require_target,
     )
     # strict=False: extra columns (ids, failure modes) are allowed; the model never sees them.
     return pa.DataFrameSchema(columns, strict=False, name="machine_guard_sensor_data")
